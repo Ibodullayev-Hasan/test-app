@@ -1,35 +1,32 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function TabsLayout() {
+	return (
+		<Tabs>
+			<Tabs.Screen
+				name="index"
+				options={{
+					headerTitle: "Asosiy sahifa",
+					headerStyle: {
+						backgroundColor:"black",   // header foni
+						height: 100,                  // header balandligi (asosan iOS)
+					},
+					headerTintColor: "#fff",        // back tugma va default rang
+					headerTitleStyle: {
+						fontWeight: "bold",
+						fontSize: 20,
+					},
+					headerTitleAlign: "center",
+				}}
+			/>
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+			<Tabs.Screen
+				name="foods"
+				options={{
+					headerTitle: "Taomlar"
+				}}
+			/>
+			<Tabs.Screen name="+not-found" options={{}} />
+		</Tabs>
+	);
 }
